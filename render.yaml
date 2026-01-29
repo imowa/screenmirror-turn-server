@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: screenmirror-turn-server
+    runtime: docker
+    plan: free
+    region: oregon
+
+    # Build configuration
+    dockerfilePath: ./Dockerfile
+
+    # Environment variables
+    envVars:
+      - key: TURNSERVER_REALM
+        value: screenmirror.onrender.com
+      - key: TURNSERVER_USER
+        value: screenmirror
+      - key: TURNSERVER_PASSWORD
+        value: screenmirror123
+
+    # Port configuration
+    ports:
+      - port: 3478
+        protocol: tcp
+      - port: 3478
+        protocol: udp
+      - port: 5349
+        protocol: tcp
+      - port: 5349
+        protocol: udp
+
+    # Health check
+    healthCheckPath: /
+    healthCheckProtocol: http
+
+    # Auto-deploy on push
+    autoDeploy: true
